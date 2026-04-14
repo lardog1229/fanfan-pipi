@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我爱凡凡和皮皮 💕🐾</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap');
+
+    :root {
+      --pink: #ffb7c5;
+      --soft-pink: #ffe4ec;
+      --cream: #fff9f0;
+      --gold: #ffd700;
+      --warm: #ff8fab;
+      --fluffy: #f0f0f0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'ZCOOL KuaiLe', 'PingFang SC', '微软雅黑', cursive, sans-serif;
+      background: var(--cream);
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><text y='28' font-size='28'>🐾</text></svg>"), auto;
+    }
+
+    /* ====== FLOATING HEARTS BG ====== */
+    .hearts-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .heart-float {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.5rem;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(180deg, #ffe4ec 0%, var(--cream) 100%);
+    }
+
+    .title-main {
+      font-size: clamp(2.4rem, 8vw, 5rem);
+      color: #e05780;
+      text-shadow: 3px 3px 0 #ffb7c5, 6px 6px 0 #ffe4ec;
+      animation: titleBounce 1.2s ease infinite alternate;
+      line-height: 1.2;
+    }
+    @keyframes titleBounce {
+      0%   { transform: scale(1) rotate(-1deg); }
+      100% { transform: scale(1.04) rotate(1deg); }
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: #c06080;
+      letter-spacing: 2px;
+    }
+
+    .hero-emojis {
+      font-size: clamp(3rem, 10vw, 7rem);
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .emoji-bounce {
+      display: inline-block;
+      animation: emojiBounce 0.8s ease-in-out infinite alternate;
+    }
+    .emoji-bounce:nth-child(2) { animation-delay: 0.2s; }
+    .emoji-bounce:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes emojiBounce {
+      0%   { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-12px) scale(1.1); }
+    }
+
+    /* ====== SECTIONS ====== */
+    .section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 30px;
+      padding: 36px 40px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 30px rgba(255, 100, 130, 0.15);
+      border: 3px solid #ffe4ec;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-6px) rotate(0.4deg);
+      box-shadow: 0 16px 40px rgba(255, 100, 130, 0.25);
+    }
+
+    .card-title {
+      font-size: 2rem;
+      color: #e05780;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-title .badge {
+      background: var(--pink);
+      color: white;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    /* ====== FANFAN SECTION ====== */
+    .fanfan-card {
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe8f0 100%);
+      border-color: #ffb7c5;
+    }
+    .fanfan-card .card-title { color: #d63060; }
+
+    .love-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .love-list li {
+      background: white;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+      color: #555;
+      border-left: 5px solid var(--pink);
+      transition: transform 0.2s;
+    }
+    .love-list li:hover { transform: scale(1.03); }
+    .love-list li::before { margin-right: 8px; }
+
+    /* ====== PIPI SECTION ====== */
+    .pipi-card {
+      background: linear-gradient(135deg, #f0f8ff 0%, #e8f4ff 100%);
+      border-color: #b8d8f8;
+    }
+    .pipi-card .card-title { color: #3070c0; }
+
+    .samoyed-fact {
+      background: white;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+      color: #444;
+      margin-bottom: 12px;
+      border-left: 5px solid #90c0f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .samoyed-fact .icon { font-size: 1.4rem; flex-shrink: 0; }
+
+    /* ====== PIPI PORTRAIT ====== */
+    .pipi-portrait {
+      text-align: center;
+      margin: 24px 0 10px;
+    }
+    .dog-art {
+      font-size: 5rem;
+      display: inline-block;
+      animation: dogWag 0.6s ease-in-out infinite alternate;
+      filter: drop-shadow(0 4px 8px rgba(0,100,200,0.2));
+    }
+    @keyframes dogWag {
+      0%   { transform: rotate(-5deg) scale(1); }
+      100% { transform: rotate(5deg) scale(1.08); }
+    }
+
+    /* ====== SILLY SECTION ====== */
+    .silly-card {
+      background: linear-gradient(135deg, #fffde7 0%, #fff9c4 100%);
+      border-color: #ffe082;
+    }
+    .silly-card .card-title { color: #d4a000; }
+
+    .silly-item {
+      background: white;
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+      color: #555;
+      border: 2px dashed #ffe082;
+      transition: background 0.2s;
+    }
+    .silly-item:hover { background: #fffde7; }
+    .silly-item strong { color: #d4a000; }
+
+    /* ====== INTERACTIVE DOG ====== */
+    .interactive-card {
+      background: linear-gradient(135deg, #f3e5f5 0%, #ede7f6 100%);
+      border-color: #ce93d8;
+      text-align: center;
+    }
+    .interactive-card .card-title { color: #7b1fa2; justify-content: center; }
+
+    .pet-btn {
+      background: linear-gradient(135deg, #ce93d8, #9c27b0);
+      color: white;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1.3rem;
+      cursor: pointer;
+      margin: 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
+    }
+    .pet-btn:hover { transform: scale(1.07); }
+    .pet-btn:active { transform: scale(0.96); }
+
+    #petCounter {
+      font-size: 1.1rem;
+      color: #7b1fa2;
+      margin-top: 10px;
+      min-height: 32px;
+    }
+
+    #reactionDisplay {
+      font-size: 3.5rem;
+      min-height: 60px;
+      animation: popIn 0.3s ease;
+    }
+    @keyframes popIn {
+      0%   { transform: scale(0.5); opacity: 0; }
+      70%  { transform: scale(1.15); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ====== LOVE METER ====== */
+    .meter-wrap {
+      background: #f8f0f8;
+      border-radius: 999px;
+      height: 28px;
+      overflow: hidden;
+      margin: 12px 0;
+      border: 2px solid #e8c8e8;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff8fab, #e05780, #ff6b9d);
+      background-size: 200% 100%;
+      animation: shimmer 2s linear infinite;
+      transition: width 1s ease;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px 20px 60px;
+      font-size: 1.1rem;
+      color: #c06080;
+    }
+    .footer-big {
+      font-size: clamp(1.5rem, 5vw, 3rem);
+      margin-bottom: 10px;
+      animation: titleBounce 1.5s ease infinite alternate;
+    }
+
+    /* ====== CONFETTI BTN ====== */
+    .confetti-btn {
+      background: linear-gradient(135deg, #ff8fab, #e05780);
+      color: white;
+      border: none;
+      padding: 18px 44px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: block;
+      margin: 20px auto;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 6px 20px rgba(224, 87, 128, 0.4);
+    }
+    .confetti-btn:hover { transform: scale(1.06); box-shadow: 0 10px 28px rgba(224,87,128,0.5); }
+    .confetti-btn:active { transform: scale(0.97); }
+
+    /* ====== CONFETTI ====== */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiFall 1.8s ease-in forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 600px) {
+      .love-list { grid-template-columns: 1fr; }
+      .card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div class="hearts-bg" id="heartsContainer"></div>
+
+<!-- ====== HERO ====== -->
+<div class="hero">
+  <div class="hero-emojis">
+    <span class="emoji-bounce">💕</span>
+    <span class="emoji-bounce">🐾</span>
+    <span class="emoji-bounce">💕</span>
+  </div>
+  <h1 class="title-main">我爱凡凡&皮皮</h1>
+  <p class="subtitle">我最爱的媳妇儿 &amp; 我家傻乎乎的大白狗 🫶</p>
+  <div style="margin-top:18px; font-size:1.1rem; color:#c06080;">
+    今天是 <strong id="today"></strong> · 已经爱了无数天 ♾️
+  </div>
+</div>
+
+<!-- ====== MAIN CONTENT ====== -->
+<div class="section">
+
+  <!-- FANFAN -->
+  <div class="card fanfan-card">
+    <h2 class="card-title">👰 凡凡专区 <span class="badge">我老婆！</span></h2>
+    <p style="color:#888; margin-bottom:18px; font-size:1rem;">这里是专门夸我老婆有多好的地方（她本人不许嫌肉麻）</p>
+    <ul class="love-list">
+      <li>💖 笑起来超级好看，会让人心跳加速</li>
+      <li>🌸 偶尔撒娇的时候我整个人都碎了</li>
+      <li>🍳 做的饭是世界上最好吃的</li>
+      <li>🌙 睡着了还在偷偷动来动去超可爱</li>
+      <li>🎀 凶我的时候我也觉得是天使</li>
+      <li>🫶 跟皮皮玩的时候眼睛会发光</li>
+      <li>☀️ 她开心我就开心，就这么简单</li>
+      <li>💌 从第一天就知道，认定了就是你</li>
+    </ul>
+    <div style="margin-top: 22px;">
+      <div style="font-size:1rem; color:#999; margin-bottom:6px;">爱你程度：</div>
+      <div class="meter-wrap">
+        <div class="meter-fill" style="width: 100%;"></div>
+      </div>
+      <div class="meter-label">
+        <span>还行吧</span>
+        <span style="color:#e05780; font-weight:bold;">爱到溢出来 💕</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIPI -->
+  <div class="card pipi-card">
+    <h2 class="card-title">🐕 皮皮专区 <span class="badge" style="background:#90c0f0; color:#1a4080;">1岁！</span></h2>
+    <div class="pipi-portrait">
+      <div class="dog-art">🐶</div>
+      <p style="color:#6090c0; margin-top:8px; font-size:1rem;">↑ 这就是皮皮本皮，萨摩耶，一团雪白的傻乎乎</p>
+    </div>
+    <div class="samoyed-fact">
+      <span class="icon">☁️</span>
+      <span>皮皮现在 <strong>1岁</strong>，正式进入"能量无限+完全不听话"阶段</span>
+    </div>
+    <div class="samoyed-fact">
+      <span class="icon">😁</span>
+      <span>萨摩耶专属"萨摩耶微笑"——永远看起来很开心，即使刚把你鞋咬了</span>
+    </div>
+    <div class="samoyed-fact">
+      <span class="icon">🦴</span>
+      <span>皮皮的日常：吃饭、睡觉、撒欢、冲凡凡撒娇、把我无视、再吃饭</span>
+    </div>
+    <div class="samoyed-fact">
+      <span class="icon">❄️</span>
+      <span>一身白毛随时随地掉，家里已经可以再拼出一只皮皮了</span>
+    </div>
+    <div class="samoyed-fact">
+      <span class="icon">🥺</span>
+      <span>每次出门皮皮都用眼神控诉我遗弃了它，回来又像100年没见一样扑过来</span>
+    </div>
+  </div>
+
+  <!-- SILLY SECTION -->
+  <div class="card silly-card">
+    <h2 class="card-title">🤣 每日傻逼记录</h2>
+    <div class="silly-item">🐾 <strong>皮皮：</strong>在院子里追自己的尾巴追了十分钟，尾巴还是没被抓到，满脸胜利感离开</div>
+    <div class="silly-item">💁 <strong>凡凡：</strong>跟皮皮说"你怎么这么笨"，然后亲了皮皮一口，皮皮舔了她一脸</div>
+    <div class="silly-item">🛋️ <strong>皮皮：</strong>占领了整张沙发，把我挤到沙发边上一小块，还嫌我占地方</div>
+    <div class="silly-item">😴 <strong>凡凡：</strong>说要早睡，然后刷手机到凌晨两点，第二天问我为什么她这么困</div>
+    <div class="silly-item">🎾 <strong>皮皮：</strong>捡球专业户，但捡回来就是不给你，你追它它就跑，你不追它就失望地看着你</div>
+    <div class="silly-item">❤️ <strong>综上：</strong>这俩加一起，已经把我搞得没有任何脾气，就只剩下爱了</div>
+  </div>
+
+  <!-- INTERACTIVE -->
+  <div class="card interactive-card">
+    <h2 class="card-title">🐾 云撸皮皮</h2>
+    <p style="color:#888; margin-bottom:16px;">不能亲自来撸？点按钮！</p>
+    <div id="reactionDisplay">🐕</div>
+    <div id="petCounter" style="color:#7b1fa2;"></div>
+    <button class="pet-btn" onclick="petPipi()">摸摸皮皮 🤚</button>
+    <button class="pet-btn" onclick="feedPipi()" style="background: linear-gradient(135deg,#81d4fa,#1976d2);">喂皮皮零食 🦴</button>
+    <button class="pet-btn" onclick="hugFanfan()" style="background: linear-gradient(135deg,#f48fb1,#c2185b);">抱抱凡凡 🤗</button>
+  </div>
+
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-big">凡凡 + 皮皮 = 我的全部 🏠💕</div>
+  <p>不管什么时候打开这个网页<br>都希望你们知道我超级爱你们</p>
+  <button class="confetti-btn" onclick="launchConfetti()">
+    🎉 放烟花庆祝一下！
+  </button>
+  <p style="margin-top:20px; font-size:0.9rem; color:#ccc;">
+    Made with 💖 by 一个很爱凡凡和皮皮的人
+  </p>
+</footer>
+
+<script>
+  // ====== TODAY DATE ======
+  const d = new Date();
+  document.getElementById('today').textContent =
+    `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+
+  // ====== FLOATING HEARTS ======
+  const emojis = ['💕','🐾','❤️','🌸','✨','🐶','💖','🫶'];
+  function spawnHeart() {
+    const el = document.createElement('div');
+    el.className = 'heart-float';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    const dur = 6 + Math.random() * 8;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = Math.random() * 3 + 's';
+    el.style.fontSize = (0.9 + Math.random() * 1.4) + 'rem';
+    document.getElementById('heartsContainer').appendChild(el);
+    setTimeout(() => el.remove(), (dur + 3) * 1000);
+  }
+  setInterval(spawnHeart, 700);
+  for (let i = 0; i < 8; i++) spawnHeart();
+
+  // ====== PET COUNTER ======
+  let petCount = 0;
+
+  const petReactions = ['🐶😊', '🐕🥰', '🐾✨', '😍🐶', '🐶💕', '🥺🐾', '🐶🌸', '😁🐕'];
+  const petMessages = [
+    '皮皮的尾巴摇得飞起来了！',
+    '皮皮开心地蹭了你一脸毛！',
+    '皮皮已经爱上你了！（才怪，它谁都爱）',
+    '皮皮翻肚皮求继续摸！',
+    '皮皮冲你汪了一声表示满意！',
+  ];
+
+  const feedReactions = ['😋🦴', '🐕🍖', '😍🐾'];
+  const feedMessages = [
+    '皮皮用3秒钟吃完了你给的零食然后望向远方假装没吃过',
+    '皮皮满意地舔了舔嘴，已经忘记你是谁了',
+    '皮皮吃完零食立刻坐好继续等下一颗，眼神出卖了它',
+  ];
+
+  const hugReactions = ['🤗💕', '🥰✨', '😊💖'];
+  const hugMessages = [
+    '凡凡说：嗯好烦，别闹——但是没有推开你',
+    '凡凡说：干嘛干嘛——然后偷偷笑了',
+    '凡凡抱了你一下，比你抱的还用力 🥺',
+  ];
+
+  function showReaction(emoji, msg) {
+    const rd = document.getElementById('reactionDisplay');
+    const pc = document.getElementById('petCounter');
+    rd.textContent = emoji;
+    rd.style.animation = 'none';
+    void rd.offsetWidth;
+    rd.style.animation = 'popIn 0.3s ease';
+    pc.textContent = msg;
+  }
+
+  function petPipi() {
+    petCount++;
+    showReaction(
+      petReactions[petCount % petReactions.length],
+      petMessages[Math.floor(Math.random() * petMessages.length)]
+    );
+  }
+  function feedPipi() {
+    showReaction(
+      feedReactions[Math.floor(Math.random() * feedReactions.length)],
+      feedMessages[Math.floor(Math.random() * feedMessages.length)]
+    );
+  }
+  function hugFanfan() {
+    showReaction(
+      hugReactions[Math.floor(Math.random() * hugReactions.length)],
+      hugMessages[Math.floor(Math.random() * hugMessages.length)]
+    );
+  }
+
+  // ====== CONFETTI ======
+  function launchConfetti() {
+    const colors = ['#ff8fab','#ffd700','#90e0ef','#c77dff','#ff6b6b','#a8e6cf','#ffb347'];
+    for (let i = 0; i < 120; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.top = '-20px';
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      el.style.width = (6 + Math.random() * 8) + 'px';
+      el.style.height = (6 + Math.random() * 8) + 'px';
+      el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      el.style.animationDelay = Math.random() * 0.8 + 's';
+      el.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+  }
+</script>
+</body>
+</html>
